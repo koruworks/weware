@@ -1,0 +1,15 @@
+{
+  "name": "weware-waitlist",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:init": "wrangler d1 execute weware-waitlist --remote --file=schema.sql",
+    "db:init:local": "wrangler d1 execute weware-waitlist --local --file=schema.sql",
+    "export": "wrangler d1 execute weware-waitlist --remote --json --command \"SELECT email, created_at, source, referrer, confirmed, confirmed_at FROM waitlist ORDER BY created_at\""
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}

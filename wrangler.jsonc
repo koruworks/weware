@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "weware-waitlist",
+  "main": "src/index.js",
+  "assets": { "directory": "./public" },
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "weware.ai", "custom_domain": true },
+    { "pattern": "www.weware.ai", "custom_domain": true }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "weware-waitlist",
+      "database_id": "41cd24f5-80c9-40a8-80bd-db91f4991fd0"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://weware.ai",
+    "FROM_EMAIL": "hello@weware.ai",
+    "FROM_NAME": "weware.ai",
+    "RATE_LIMIT_PER_HOUR": "10"
+  },
+  "observability": { "enabled": true }
+  // Secrets (set with `npx wrangler secret put NAME`, never commit them):
+  //   FASTMAIL_API_TOKEN  - Fastmail API token with Email + Email submission scopes
+  //   IP_SALT             - optional, random string used when hashing IPs
+}

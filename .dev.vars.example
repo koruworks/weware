@@ -1,0 +1,3 @@
+# Copy to .dev.vars for `wrangler dev`. Never commit .dev.vars.
+# FASTMAIL_API_TOKEN=
+# IP_SALT=

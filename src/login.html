@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Welcome to WeWare - weware.ai</title>
+  <meta name="description" content="Join the WeWare early access waitlist.">
+  <meta property="og:title" content="Welcome to WeWare - weware.ai">
+  <meta property="og:description" content="Join the WeWare early access waitlist.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/design/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/site.js"></script>
+</head>
+<body class="login">
+  <main class="login-layout">
+    <div class="brand-panel">
+      <div><a class="brand" href="/" aria-label="weware.ai home"><span class="mark" aria-hidden="true"></span>weware.ai</a><p>Build anything, together.</p></div>
+      <svg class="waves" viewBox="0 0 720 900" preserveAspectRatio="none" aria-hidden="true"><path d="M0 590c110-40 230 30 380 5 150-25 230-45 340 5v300H0z" fill="#fff" opacity=".2"/><path d="M0 690c130-40 260 30 400 10 140-20 220-30 320 5v195H0z" fill="#fff" opacity=".25"/></svg>
+    </div>
+    <div class="form-panel">
+      <div class="login-box"><h1>Welcome to WeWare</h1>
+        <p>Join the early access waitlist with your email. Account sign-in will be available when access opens.</p>
+        <form class="waitlist login-form" action="/api/join" method="post">
+          <label>Email address<input type="email" name="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required></label>
+          <label>Password<input type="password" autocomplete="off" placeholder="Available when access opens" disabled></label>
+          <button type="submit" class="button continue">Continue</button>
+        <p class="status" role="status"></p>
+        </form>
+        <div class="divider">or</div>
+        <div class="social"><button disabled><img src="/design/google.svg" width="20" height="20" alt=""> Google</button><button disabled><img src="/design/apple.svg" width="20" height="20" alt=""> Apple</button></div>
+        <p class="note"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#sparkles"></use></svg> WeWare is in early access. Signing up saves your spot on the waitlist.</p>
+      </div>
+      <p class="terms">By signing up, you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</p>
+    </div>
+  </main>
+</body>
+</html>

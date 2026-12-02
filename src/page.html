@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>weware.ai - Build anything, together. People and AI.</title>
+  <meta name="description" content="Describe the app you want, invite your team, and build it side by side with AI agents. From first idea to shipped product.">
+  <meta property="og:title" content="weware.ai - Build anything, together. People and AI.">
+  <meta property="og:description" content="Describe the app you want, invite your team, and build it side by side with AI agents. From first idea to shipped product.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/design/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="/site.css">
+  <script defer src="/site.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="/" aria-label="weware.ai home"><span class="mark" aria-hidden="true"></span>weware.ai</a>
+    <nav aria-label="Account"><a href="/login">Sign in</a><a class="button nav-build" href="/login"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#users"></use></svg> Build together</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <div class="intro">
+        <span class="badge"><i class="dot"></i> Now in early access</span>
+        <h1 id="headline">Build anything, together.<br><em>People and AI.</em></h1>
+        <p>Describe the app you want, invite your team, and build it side by side with AI agents. From first idea to shipped product.</p>
+      </div>
+      <div class="wrap">
+        <div class="start-options">
+          <div class="chips" aria-label="Example prompts"><span>Try</span>
+            <button type="button" class="chip" aria-pressed="true">Team habit tracker</button>
+            <button type="button" class="chip" aria-pressed="false">Client portal</button>
+            <button type="button" class="chip" aria-pressed="false">Event planner</button>
+            <button type="button" class="chip" aria-pressed="false">Internal CRM</button>
+          </div>
+          <div class="find"><span>Don't know what to build?</span><a class="chip" href="#join"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#compass"></use></svg> Find projects that need help <svg class="icon" aria-hidden="true"><use href="/design/icons.svg#arrow-right"></use></svg></a></div>
+        </div>
+        <section class="workspace" aria-label="Example workspace for Team Habits">
+          <div class="thread">
+            <div class="bar"><b><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#hash"></use></svg> Team Habits</b><span class="live"><i class="dot"></i> 3 building</span></div>
+            <ul class="messages">
+              <li><span class="avatar mr" aria-hidden="true">MR</span><div><strong>Maya</strong><p>Add a weekly streak view for the whole team.</p></div></li>
+              <li><span class="avatar ai" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#sparkles"></use></svg></span><div><strong>Atlas</strong> <small>AI agent</small><p>Done. I added a streak grid and wired it to your check-ins table.</p><div class="diff"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#file-code"></use></svg> 3 files changed <b>+84</b></div></div></li>
+              <li><span class="avatar lk" aria-hidden="true">LK</span><div><strong>Leo</strong><p>Make the check-in button bigger, in our brand blue.</p></div></li>
+              <li><span class="avatar ai" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#sparkles"></use></svg></span><div><strong>Atlas</strong> <small>AI agent</small><p>On it. Updating the button now...</p></div></li>
+            </ul>
+            <div class="composer">
+              <textarea id="prompt" aria-label="Example build prompt" placeholder="Ask WeWare to build with my team..." rows="1"></textarea>
+              <div class="row"><span class="people"><span class="plus" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#plus"></use></svg></span><span class="avatars" aria-hidden="true"><span class="avatar mr" aria-hidden="true">MR</span><span class="avatar lk" aria-hidden="true">LK</span><span class="avatar ai" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#sparkles"></use></svg></span></span></span><a class="button" href="/login">Build together <svg class="icon" aria-hidden="true"><use href="/design/icons.svg#arrow-right"></use></svg></a></div>
+            </div>
+          </div>
+          <div class="app-preview">
+            <div class="bar preview-bar"><span class="url"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#globe"></use></svg> teamhabits.weware.ai</span><div class="tools"><span><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#user-plus"></use></svg> Invite</span><span>Publish</span></div></div>
+            <div class="app-card">
+              <div class="app-heading"><div><h2>Team habits</h2><p>Week of March 9 &nbsp;&middot;&nbsp; 4 teammates</p></div>
+                <div class="check-wrap"><button class="check" type="button" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> <span>Check in today</span></button><span class="cursor" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#mouse-pointer-2"></use></svg><b>Leo</b></span></div>
+              </div>
+              <div class="habit-scroll" tabindex="0" aria-label="Weekly habit tracker">
+                <table><thead><tr><th>Habit</th><th>M</th><th>T</th><th>W</th><th>T</th><th>F</th><th>S</th><th>S</th><th>Streak</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Write standup notes</th><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td>12 days</td></tr>
+                    <tr><th scope="row">Ship one improvement</th><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td>2 days</td></tr>
+                    <tr><th scope="row">Review a teammate's work</th><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell today" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td>7 days</td></tr>
+                    <tr><th scope="row">Clear the support inbox</th><td><span class="cell" aria-label="Open"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell done" aria-label="Complete"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td><span class="cell" aria-label="Open"></span></td><td>3 days</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="progress"><div class="row">Team completion this week <b id="completion">82%</b></div><progress max="100" value="82" aria-label="Team completion this week"></progress></div>
+            </div>
+          </div>
+        </section>
+        <form id="join" class="waitlist" action="/api/join" method="post">
+          <div class="signup-row"><label class="email-pill"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#mail"></use></svg><input type="email" name="email" autocomplete="email" maxlength="254" required aria-label="Email address" placeholder="Enter your email for early access"></label>
+            <button class="button" type="submit">Join waitlist</button></div>
+        <p class="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+    <section id="product" class="section how"><div class="wrap">
+      <p class="eyebrow">How it works</p><h2>From idea to shipped app, in one shared space.</h2>
+      <div class="steps">
+        <article><span class="number">01</span><h3>Describe it</h3><p>Tell WeWare what you want in plain language. Your first working version appears in minutes.</p><span class="artifact"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#sparkles"></use></svg> A booking app for our studio</span></article>
+        <article><span class="number">02</span><h3>Invite your people</h3><p>Bring in teammates, clients or friends. Everyone edits the same app, live, alongside AI agents.</p><span class="artifact"><span class="avatars" aria-hidden="true"><span class="avatar mr" aria-hidden="true">MR</span><span class="avatar lk" aria-hidden="true">LK</span><span class="avatar ai" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#sparkles"></use></svg></span></span> Invite link copied</span></article>
+        <article><span class="number">03</span><h3>Ship it together</h3><p>Review changes as a group and publish with one click. Hosting and a domain are included.</p><span class="artifact"><i class="dot"></i> studio.weware.ai is live</span></article>
+      </div>
+    </div></section>
+    <section id="ways-to-build" class="section modes"><div class="wrap">
+      <h2>Start solo. Go further together.</h2>
+      <p class="subtitle">Every app starts as a one-person project. Flip it to multiplayer the moment you want more hands on it.</p>
+      <div class="panels">
+        <article class="solo"><p class="eyebrow">Build</p><h3>Just you and your agents</h3><p>Go from prompt to working app on your own, at your own pace.</p>
+          <ul><li><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> Prompt to app in minutes</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> AI agents that plan, code and test</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> Publish when you are ready</li></ul></article>
+        <article class="together"><p class="eyebrow">Build together</p><h3>Your whole team in one live app</h3><p>Product, design and engineering work in the same space, with agents picking up tasks as teammates.</p>
+          <ul><li><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> Live cursors and shared history</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> Comment, review and approve changes</li>
+              <li><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#check"></use></svg> Roles for teammates, clients and guests</li></ul>
+          <a class="button light" href="/login">Build together <svg class="icon" aria-hidden="true"><use href="/design/icons.svg#arrow-right"></use></svg></a></article>
+      </div>
+      <div class="features" id="agents">
+        <article><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#users"></use></svg><h3>Multiplayer by default</h3><p>See who is building what, as it happens.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#bot"></use></svg><h3>Agents as teammates</h3><p>Assign work to AI the way you would to a person.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#git-branch"></use></svg><h3>Safe to experiment</h3><p>Branch, preview and roll back any change.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="/design/icons.svg#rocket"></use></svg><h3>One-click publish</h3><p>Hosting, database and auth come built in.</p></article>
+      </div>
+    </div></section>
+    <section class="cta"><h2>What will you build together?</h2><p>Start free. Invite your first teammate in under a minute.</p>
+      <div><a class="button" href="/login">Build together <svg class="icon" aria-hidden="true"><use href="/design/icons.svg#arrow-right"></use></svg></a><a class="button light" href="/login">Build on my own</a></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <div class="footer-brand"><strong>weware.ai</strong><p>Build anything, together. Humans and AI.</p></div>
+    <div class="footer-base"><span>&copy; 2026 KoruWorks, Inc.</span><span><a href="/privacy">Privacy</a> &nbsp;&middot;&nbsp; <a href="/terms">Terms</a> &nbsp;&middot;&nbsp; Security</span></div>
+  </footer>
+</body>
+</html>

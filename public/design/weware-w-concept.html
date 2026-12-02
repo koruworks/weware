@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WeWare logo concept</title>
+  <link rel="stylesheet" href="/site.css">
+  <style>
+    body { min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #f5f5f8; }
+    main { width: min(100%, 640px); background: white; border-radius: 18px; overflow: hidden; }
+    .hero-mark { display: grid; place-items: center; min-height: 260px; background: #0b0c10; }
+    .sample { display: flex; align-items: center; justify-content: space-between; padding: 24px; }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="woven-w" viewBox="0 0 32 32">
+      <rect width="32" height="32" rx="8" fill="#0b0c10"/>
+      <path d="M4 8h4.4l3.4 12 3.9-10.8h4.2L14 24h-4.4z" fill="white"/>
+      <path d="M15.7 9.2h4.2L23 20l3.1-12h4.1l-5.1 16h-4.4z" fill="#8e9bff"/>
+    </symbol>
+  </svg>
+  <main aria-label="WeWare logo concept">
+    <div class="hero-mark"><svg width="160" height="160" aria-label="Two folded strokes forming a W" role="img"><use href="#woven-w"/></svg></div>
+    <div class="sample">
+      <span class="brand"><svg width="30" height="30" aria-hidden="true"><use href="#woven-w"/></svg>weware.ai</span>
+      <svg width="16" height="16" aria-label="Favicon sample" role="img"><use href="#woven-w"/></svg>
+    </div>
+  </main>
+</body>
+</html>
