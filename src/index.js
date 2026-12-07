@@ -1,6 +1,7 @@
 // weware.ai waitlist Worker: serves the landing page and the waitlist API.
 import PAGE from "./page.html";
 import LOGIN from "./login.html";
+import { analyticsId, analyticsOrigin, ingestHost, projectToken } from "../public/posthog-config.js";
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,253}\.[^\s@]{2,63}$/;
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
@@ -26,7 +27,7 @@ export default {
         if (request.method !== "POST") return json({ ok: false, error: "Method not allowed" }, 405);
         return await handleJoin(request, env, ctx);
       }
-      if (url.pathname === "/api/confirm") return await handleConfirm(url, env);
+      if (url.pathname === "/api/confirm") return await handleConfirm(request, env, ctx);
       if (url.pathname === "/api/health") return json({ ok: true });
       if (["/", "/index.html", "/login", "/login/"].includes(url.pathname)) {
         if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
@@ -90,20 +91,44 @@ async function handleJoin(request, env, ctx) {
   }
 
   ctx.waitUntil(sendAndRecord(env, email, confirmToken));
+  const form = body.form_location;
+  trackConversion(request, ctx, "waitlist_joined", {
+    form_location: form === "homepage" || form === "login" ? form : "unknown",
+    ...(typeof body.session_id === "string" && /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(body.session_id)
+      ? { $session_id: body.session_id } : {}),
+  });
   return json({ ok: true, status: "created", message: "You're on the list! Check your inbox to confirm your spot." });
 }
 
-async function handleConfirm(url, env) {
+async function handleConfirm(request, env, ctx) {
+  const url = new URL(request.url);
   const token = url.searchParams.get("token") || "";
   if (!/^[a-f0-9]{64}$/.test(token)) return html(messagePage("Invalid link", "This confirmation link is not valid."), 400);
   const row = await env.DB.prepare("SELECT id, confirmed FROM waitlist WHERE confirm_token = ?").bind(token).first();
   if (!row) return html(messagePage("Link expired", "This confirmation link is not valid anymore."), 404);
   if (!row.confirmed) {
-    await env.DB.prepare(
-      "UPDATE waitlist SET confirmed = 1, confirmed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
+    const result = await env.DB.prepare(
+      "UPDATE waitlist SET confirmed = 1, confirmed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ? AND confirmed = 0"
     ).bind(row.id).run();
+    if (result.meta.changes === 1) trackConversion(request, ctx, "waitlist_confirmed");
   }
   return html(messagePage("You're confirmed", "Thanks for confirming. We'll be in touch when weware.ai is ready."));
+}
+
+function trackConversion(request, ctx, event, properties = {}) {
+  if (new URL(request.url).origin !== analyticsOrigin) return;
+  const id = analyticsId(request.headers.get("cookie"));
+  if (!id) return;
+  ctx.waitUntil(fetch(ingestHost + "/capture/", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({
+      api_key: projectToken, event,
+      properties: { distinct_id: id, $process_person_profile: false, $geoip_disable: true, ...properties },
+    }),
+  }).then(response => {
+    if (!response.ok) console.warn("PostHog capture failed", response.status);
+  }).catch(() => console.warn("PostHog unavailable")));
 }
 
 async function sendAndRecord(env, email, confirmToken) {

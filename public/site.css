@@ -158,7 +158,7 @@ footer { padding: 64px 0 40px; font-size: 15px; color: var(--muted); }
 .footer-brand strong { color: var(--ink); font: 800 20px var(--head); }
 .footer-brand p { margin-top: 12px; }
 .footer-base { display: flex; justify-content: space-between; gap: 32px; border-top: 1px solid var(--line); margin-top: 48px; padding-top: 24px; font-size: 14px; }
-footer a:hover, .nav nav > a:first-child:hover { text-decoration: underline; }
+footer a:hover, .nav nav > a:not(.button):hover { text-decoration: underline; }
 
 /* Access screen */
 .login-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; min-height: 100svh; }
@@ -192,6 +192,18 @@ footer a:hover, .nav nav > a:first-child:hover { text-decoration: underline; }
 .legal-copy h3 { margin-top: 1.5em; }
 .legal-copy p { margin-top: 1em; color: var(--ink); line-height: 1.7; }
 .legal-links { border-top: 1px solid var(--line); padding-block: 24px; }
+.analytics-choice {
+  position: fixed; z-index: 10; bottom: 16px; right: 16px;
+  width: min(360px, calc(100% - 32px)); padding: 18px;
+  background: white; color: var(--ink); border: 1px solid var(--line);
+  border-radius: 14px; box-shadow: 0 4px 24px #14152a22; font-size: 14px;
+}
+.analytics-choice a { text-decoration: underline; }
+.analytics-choice div { display: flex; gap: 10px; margin-top: 12px; }
+.analytics-choice button, #analytics-settings {
+  padding: 7px 12px; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 8px; font-weight: 600;
+}
 @media (max-width: 1050px) {
   .start-options { justify-content: center; }
   .find, .chips { justify-content: center; }
@@ -220,8 +232,8 @@ footer a:hover, .nav nav > a:first-child:hover { text-decoration: underline; }
   .login-box { padding-block: 8px 40px; }
 }
 @media (max-width: 520px) {
-  .nav { height: 62px; padding-inline: 14px; font-size: 14px; }
-  .nav nav { gap: 12px; }
+  .nav { min-height: 62px; height: auto; flex-wrap: wrap; gap: 6px; padding: 8px 14px; font-size: 14px; }
+  .nav nav { margin-left: auto; gap: 12px; }
   .nav-build { padding: 10px 12px; }
   .nav-build .icon { display: none; }
   .brand { gap: 6px; }

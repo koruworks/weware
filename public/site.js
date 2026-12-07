@@ -16,11 +16,14 @@ form.addEventListener("submit", async (event) => {
   submitButton.textContent = "Joining...";
   status.textContent = "";
   try {
+    const analytics = { form_location: form.id === "join" ? "homepage" : "login" };
+    form.dispatchEvent(new CustomEvent("waitlist-submit", { detail: analytics }));
     const response = await fetch(form.action, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         email: form.elements.email.value.trim(),
+        ...analytics,
         source: params.get("utm_source") || params.get("ref") || "",
         referrer: document.referrer,
       }),

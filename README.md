@@ -26,6 +26,12 @@ browser --> weware.ai (Worker custom domain)
 - IPs are never stored in clear, only `sha256(IP_SALT:ip)`.
 - Emails are sent in `ctx.waitUntil`, so the response does not wait for Fastmail. If `FASTMAIL_API_TOKEN` is missing, the signup is still stored with `email_status = 'skipped'`. Other values are `sent` and `error` (check the Worker logs).
 
+## PostHog analytics
+
+On weware.ai, visitors can opt in to analytics and change their choice on the privacy page. The public project token and US ingestion host are in `public/posthog-config.js`. Local and preview sites do not send events.
+
+PostHog Web Analytics shows pageviews, referring sites, campaign tags, device types and Core Web Vitals. For a signup funnel, use `$pageview` followed by `waitlist_joined` and break down the first step by referring domain or UTM source. Compare `waitlist_submitted` and `waitlist_joined` by `form_location` for the homepage and login forms. A new D1 row triggers a join. A first confirmation triggers `waitlist_confirmed` when the confirming browser has opted in. For total confirmations across all browsers and consent choices, use D1.
+
 ## Cloudflare resources
 
 | Resource | Value |
